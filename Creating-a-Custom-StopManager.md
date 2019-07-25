@@ -1,4 +1,6 @@
-Let's create a stop-manager that will stop the search when the improvement is over X generations is smaller than Y. (For example, if the improvement over 3 generations is less then one).
+StopManagers give you the power to terminate the search once it's no longer interesting (for instance, if the chromosomes are no longer improving, or if the chromosomes are very similar).
+
+In this tutorial, we'll create a stop-manager that will stop the search when the improvement is over X generations is smaller than Y. (For example, if the improvement over 3 generations is less then one).
 
 ### Creating a Skeleton Class
 
