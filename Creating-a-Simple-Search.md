@@ -102,5 +102,5 @@ var searchEngine = new GeneticSearchEngineBuilder(POPULATION_SIZE, MAX_GENERATIO
       new NumberVectorPopulationGenerator()).SetMutationProbability(0.1).Build();
 
 // Run the search
-var result = searchEngine.Search();
+var result = searchEngine.Run();
 ```
