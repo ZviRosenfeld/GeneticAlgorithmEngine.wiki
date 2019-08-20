@@ -9,12 +9,12 @@ Let's start be creating a skeleton class that implements the IPopulationRenwalMa
 ```CSharp
     class RenewIfNoImprovment : IPopulationRenwalManager
     {
-        public double ShouldRenew(IChromosome[] population, double[] evaluations, int generation)
+        public double ShouldRenew(Population population, IEnvironment environment, int generation)
         {
             throw new NotImplementedException();
         }
 
-        public void AddGeneration(IChromosome[] population, double[] evaluations)
+        public void AddGeneration(Population population)
         {
             throw new NotImplementedException();
         }
@@ -48,9 +48,9 @@ In this implementation, I'm going to remember all historical data (even though -
 ```CSharp
         private readonly List<double> oldEvaluations = new List<double>();
 
-        public void AddGeneration(IChromosome[] population, double[] evaluations)
+        public void AddGeneration(Population population)
         {
-            oldEvaluations.Add(evaluations.Max());
+            oldEvaluations.Add(population.GetEvaluations().Max());
         }
 ```
 
@@ -59,9 +59,9 @@ In this implementation, I'm going to remember all historical data (even though -
 Finally, let's implement the ShouldRenew method. The method will return the percentage of the population to renew (0, if we should renew nothing).
 
 ```CSharp
-        public double ShouldRenew(IChromosome[] population, double[] evaluations, int generation)
+        public double ShouldRenew(Population population, IEnvironment environment, int generation)
         {
-            var currentEvaluation = evaluations.Max();
+            var currentEvaluation = population.GetEvaluations().Max();
             if (generation < generations)
                 return 0;
             
@@ -75,22 +75,22 @@ Finally, let's implement the ShouldRenew method. The method will return the perc
 ## The Full Code
 
 ```CSharp
-    class RenewIfNoImprovment2 : IPopulationRenwalManager
+    class RenewIfNoImprovment : IPopulationRenwalManager
     {
         private readonly int generations;
         private readonly double minImprovment;
         private readonly double precentageToRenew;
 
-        public RenewIfNoImprovment2(int generations, double minImprovment, double precentageToRenew)
+        public RenewIfNoImprovment(int generations, double minImprovment, double precentageToRenew)
         {
             this.generations = generations;
             this.minImprovment = minImprovment;
             this.precentageToRenew = precentageToRenew;
         }
 
-        public double ShouldRenew(IChromosome[] population, double[] evaluations, int generation)
+        public double ShouldRenew(Population population, IEnvironment environment, int generation)
         {
-            var currentEvaluation = evaluations.Max();
+            var currentEvaluation = population.GetEvaluations().Max();
             if (generation < generations)
                 return 0;
 
@@ -102,9 +102,9 @@ Finally, let's implement the ShouldRenew method. The method will return the perc
 
         private readonly List<double> oldEvaluations = new List<double>();
 
-        public void AddGeneration(IChromosome[] population, double[] evaluations)
+        public void AddGeneration(Population population)
         {
-            oldEvaluations.Add(evaluations.Max());
+            oldEvaluations.Add(population.GetEvaluations().Max());
         }
     }
 ```
