@@ -177,4 +177,4 @@ while (<SomeStopCondition>){
 
 ## The Complete Code
 
-You can find the complete code (together with a poorly designed GUI), [here](https://github.com/ZviRosenfeld/GeneticAlgorithmEngine/tree/master/Environment).
+You can find the complete code (together with a poorly designed GUI), [here](https://github.com/ZviRosenfeld/GeneticAlgorithmEngine/tree/master/EnvironmentGui).
