@@ -9,12 +9,12 @@ Let's start be creating a skeleton class that implements the IStopManager interf
 ```CSharp
     class StopIfNoImprovment : IStopManager
     {
-        public bool ShouldStop(IChromosome[] population, double[] evaluations, int generation)
+        public bool ShouldStop(Population population, IEnvironment environment, int generation)
         {
             throw new System.NotImplementedException();
         }
 
-        public void AddGeneration(IChromosome[] population, double[] evaluations)
+        public void AddGeneration(Population population)
         {
             throw new System.NotImplementedException();
         }
@@ -39,16 +39,16 @@ We'll let the user provide these parameters in the constructor.
 
 ### Implementing the AddGeneration Method
 
-For this to work, we'll need to remember the best evaluation from previous generations. We'll do this by implementing the AddGenertion method. AddGenertion is called once per generation (after the ShouldStop method for that generation), and it's purpose it to let the stop-manager collect information about previous generations.
+We'll need to remember the best evaluation from previous generations. We'll do this by implementing the AddGenertion method. AddGenertion is called once per generation (after the ShouldStop method for that generation), and it's purpose it to let the stop-manager collect information about previous generations.
 
 In this implementation, I'm going to remember all historical data (even though - technically - it's enough to only remember "generations" generations back).
 
 ```CSharp
         private readonly List<double> oldEvaluations = new List<double>();
 
-        public void AddGeneration(IChromosome[] population, double[] evaluations)
+        public void AddGeneration(Population population)
         {
-            oldEvaluations.Add(evaluations.Max());
+            oldEvaluations.Add(population.GetEvaluations().Max());
         }
 ```
 
@@ -57,13 +57,13 @@ In this implementation, I'm going to remember all historical data (even though -
 Finally, let's implement the ShouldStop method.
 
 ```CSharp
-        public bool ShouldStop(IChromosome[] population, double[] evaluations, int generation)
+        public bool ShouldStop(Population population, IEnvironment environment, int generation)
         {
-            var currentEvaluation = evaluations.Max();
-            if (generation < generations)
+            var currentEvaluation = population.GetEvaluations().Max();
+            if (oldEvaluations.Count < generations)
                 return false;
             
-            var min = oldEvaluations.Skip(generation - generations).Take(generations).Min();
+            var min = oldEvaluations.Skip(generation - generations - 1).Take(generations).Min();
             oldEvaluations.Add(currentEvaluation);
 
             return Math.Abs(currentEvaluation - min) <= minImprovment;
