@@ -1,10 +1,14 @@
-Let's see how we can use an environment to our search.
+Sometimes, it's impossible to evaluate a chromosome without knowing information about it's surroundings, such as the rest of the population. (This, by the way, in the case in nature - where the fitness an individual depends on its environment and the way it interacts with the other individuals).
+
+For cases like this, you can use an "environment". Let's use an example to see how it's done.
 
 ## Defining the problem
 
 For this tutorial, we won't be solving a problem. Instead, we'll see how we can use the search engine to simulate a habitat.
 
 Our habitat will have two types of chromosomes in it. *Oc2Producers* - who consume oxygen (O), and produce carbon dioxide (CO2), and *OProducers* - who consume carbon dioxide (CO2), and produce oxygen (O). So that our habitat will work, all chromosomes will create more then they consume (that is, if a OProducer consumes 1 CO2, it will produce 2 Os).
+
+The chromosome's fitness will depend on the O and CO2 in the environment. Thus, Oc2Producers will get a better evaluation if there is a lot of O in the environment, while OProducers will get a better evaluation if there is a lot of CO2 in the environment.
 
 Let's start with an enum that will define the types of chromosomes:
 
@@ -160,7 +164,7 @@ Let's create the ChromosomeEvaluator. The ChromosomeEvaluator will evaluate the 
         }
 ```
 
-## Ruining the Search.
+## Running the Search.
 
 Finally, lets put everything together and run the search:
 
