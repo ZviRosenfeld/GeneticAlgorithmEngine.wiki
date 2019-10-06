@@ -1,4 +1,4 @@
-It's well known that Genetic Algorithms tend to convergence. One way to deal with this is by renewing a percentage of the population. This is what PopulationRenwalManagers are for.
+It's well known that Genetic Algorithms tend to convergence. One way of dealing with this is by renewing a percentage of the population. This is what PopulationRenwalManagers are for.
 
 In this tutorial, we'll create a PopulationRenwalManager that will renew some of the population when the improvement over X generations is smaller than Y. (For example, if the improvement over 3 generations is less then one).
 
