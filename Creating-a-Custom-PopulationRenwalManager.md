@@ -66,7 +66,6 @@ Finally, let's implement the ShouldRenew method. The method will return the perc
                 return 0;
             
             var min = oldEvaluations.Skip(generation - generationsToConsider).Take(generationsToConsider).Min();
-            oldEvaluations.Add(currentEvaluation);
 
             return Math.Abs(currentEvaluation - min) <= minImprovment ? precentageToRenew : 0;
         }
@@ -95,7 +94,6 @@ Finally, let's implement the ShouldRenew method. The method will return the perc
                 return 0;
 
             var min = oldEvaluations.Skip(generation - generationsToConsider).Take(generationsToConsider).Min();
-            oldEvaluations.Add(currentEvaluation);
 
             return Math.Abs(currentEvaluation - min) <= minImprovment ? precentageToRenew : 0;
         }
