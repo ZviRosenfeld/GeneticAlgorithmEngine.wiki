@@ -23,16 +23,16 @@ Let's start be creating a skeleton class that implements the IStopManager interf
 
 ### MinImprovment and Generations Values
 
-Let's give the user the ability to determine the minImprovment and generations values (that is, the values that if the improvement over "generations" generations is less then "minImprovment", we'll terminate the search).
+Let's give the user the ability to determine the minImprovment and generations values (that is, the values that if the improvement over "generationsToConsider" generations is less then "minImprovment", we'll terminate the search).
 We'll let the user provide these parameters in the constructor.
 
 ```CSharp
-        private readonly int generations;
+        private readonly int generationsToConsider;
         private readonly double minImprovment;
 
-        public StopIfNoImprovment(int generations, double minImprovment)
+        public StopIfNoImprovment(int generationsToConsider, double minImprovment)
         {
-            this.generations = generations;
+            this.generationsToConsider = generationsToConsider;
             this.minImprovment = minImprovment;
         }
 ```
@@ -41,7 +41,7 @@ We'll let the user provide these parameters in the constructor.
 
 We'll need to remember the best evaluation from previous generations. We'll do this by implementing the AddGenertion method. AddGenertion is called once per generation (after the ShouldStop method for that generation), and it's purpose it to let the stop-manager collect information about previous generations.
 
-In this implementation, I'm going to remember all historical data (even though - technically - it's enough to only remember "generations" generations back).
+In this implementation, I'm going to remember all historical data (even though - technically - it's enough to only remember "generationsToConsider" generations back).
 
 ```CSharp
         private readonly List<double> oldEvaluations = new List<double>();
@@ -60,10 +60,10 @@ Finally, let's implement the ShouldStop method.
         public bool ShouldStop(Population population, IEnvironment environment, int generation)
         {
             var currentEvaluation = population.GetEvaluations().Max();
-            if (oldEvaluations.Count < generations)
+            if (oldEvaluations.Count < generationsToConsider)
                 return false;
             
-            var min = oldEvaluations.Skip(generation - generations - 1).Take(generations).Min();
+            var min = oldEvaluations.Skip(generation - generationsToConsider- 1).Take(generationsToConsider).Min();
             oldEvaluations.Add(currentEvaluation);
 
             return Math.Abs(currentEvaluation - min) <= minImprovment;
