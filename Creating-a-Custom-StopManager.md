@@ -64,7 +64,6 @@ Finally, let's implement the ShouldStop method.
                 return false;
             
             var min = oldEvaluations.Skip(generation - generationsToConsider- 1).Take(generationsToConsider).Min();
-            oldEvaluations.Add(currentEvaluation);
 
             return Math.Abs(currentEvaluation - min) <= minImprovment;
         }
