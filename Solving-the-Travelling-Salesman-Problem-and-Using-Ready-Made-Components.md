@@ -60,10 +60,10 @@ Let's use our DistanceCalclator to implement the IEvaluator class. One thing to 
 
 ### Creating an IMutationManager
 
-For a mutation manager, we'll use the ready-made SingleSwapMutationManager\<T>. This mutation manager swaps two genomes in the chromosome. This will ensure that after the mutation the chromosome still contains each city exactly once.
+For a mutation manager, we'll use the ready-made ExchangeMutationManager\<T>. This mutation manager swaps two genomes in the chromosome. This will ensure that after the mutation the chromosome still contains each city exactly once.
 
 ```CSharp
-IMutationManager<string> mutationManager = new SingleSwapMutationManager<string>();
+IMutationManager<string> mutationManager = new ExchangeMutationManager<string>();
 ```
 
 ### ICrossoverManager
@@ -113,7 +113,7 @@ Let's put everything together and run an actual search.
         {
             Console.WriteLine("Started!");
 
-            IMutationManager<string> mutationManager = new SingleSwapMutationManager<string>();
+            IMutationManager<string> mutationManager = new ExchangeMutationManager<string>();
             IEvaluator evaluator = new DistanceEvaluator(locations);
             ICrossoverManager crossoverManager = new OrderCrossover<string>(mutationManager, evaluator);
             IPopulationGenerator populationGenerator =
