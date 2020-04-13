@@ -6,11 +6,11 @@ In the Travelling Salesman Problem (TSP), we have a list of cities. A salesman m
 
 ## Creating a Genetic Algorithm to Solve the Problem
 
-For our example we'll use 10 cities. Each city will be marked by a letter between a to j. A chromosome is a list of 10 cities. The chromosome defines a route by visiting each city in the order it appears. For instance, the chromosome "abcdefghij" would define the route: a -> b -> c -> d -> e -> f -> g -> h -> i -> j. Since the salesman must visit each city exactly once, for a chromosome to be a legal route, it must contain each city exactly once.
+For our example we'll use 10 cities. Each city will be marked by a letter between "a" to "j". A chromosome is a list of 10 cities. The chromosome defines a route by visiting each city in the order it appears. For instance, the chromosome "abcdefghij" would define the route: a -> b -> c -> d -> e -> f -> g -> h -> i -> j. Since the salesman must visit each city exactly once, for a chromosome to be a legal route, it must contain each city exactly once.
 
 ### DistanceCalclator
 
-Let's start by creating a class that will calculate the distance of a chromosome (route). The class will receive a dictionary with the coordinates of each city, and it will use the `Math.Sqrt(Math.Pow(X1 - X2, 2) + Math.Pow(Y1 - Y2, 2))` equation to calculate the distance.
+Let's start by creating a class that will calculate the distance traveled for a chromosome (route). The class will receive a dictionary with the coordinates of each city, and it will use the `Math.Sqrt(Math.Pow(X1 - X2, 2) + Math.Pow(Y1 - Y2, 2))` equation to calculate the distance.
 
 ```CSharp
     class DistanceCalclator
@@ -34,6 +34,7 @@ Let's start by creating a class that will calculate the distance of a chromosome
 
         private double GetDistance(string city1, string city2) =>
             Math.Sqrt(Math.Pow(locations[city1].Item1 - locations[city2].Item1, 2) + Math.Pow(locations[city1].Item2 - locations[city2].Item2, 2));
+    }
 ```
 
 ### Creating an IEvaluator
@@ -76,7 +77,7 @@ ICrossoverManager crossoverManager = new OrderCrossover<string>(mutationManager,
 
 ### Creating an IPopulationGenerator 
 
-We need each chromosome to contain each city exactly once. For that, we can use the read-made AllElementsVectorChromosomePopulationGenerator\<T>. This PopulationGenerator receives a collection in its constructor, and creates chromosomes these each contain every element from the collection exactly once.
+We need each chromosome to contain each city exactly once. For that, we can use the read-made AllElementsVectorChromosomePopulationGenerator\<T>. This PopulationGenerator receives a collection in its constructor, and creates chromosomes that each contain every element from the collection exactly once.
 
 ```CSharp
 string[] cities = {"a", "b", "c", "d", "e", "f", "g", "h", "i", "j"};
