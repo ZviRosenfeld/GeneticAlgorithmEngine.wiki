@@ -6,7 +6,7 @@ For cases like this, you can use an "environment". Let's use an example to see h
 
 For this tutorial, we won't be solving a problem. Instead, we'll see how we can use the search engine to simulate a habitat.
 
-Our habitat will have two types of chromosomes in it. *Oc2Producers* - who consume oxygen (O), and produce carbon dioxide (CO2), and *OProducers* - who consume carbon dioxide (CO2), and produce oxygen (O). So that our habitat will work, all chromosomes will create more then they consume (that is, if a OProducer consumes 1 CO2, it will produce 2 Os).
+Our habitat will have two types of chromosomes in it. *Oc2Producers* - who consume oxygen (O), and produce carbon dioxide (CO2), and *OProducers* - who consume carbon dioxide (CO2), and produce oxygen (O). To make our habitat more robust, all chromosomes will create more then they consume (that is, if a OProducer consumes 1 CO2, it will produce 2 Os).
 
 The chromosome's fitness will depend on the O and CO2 in the environment. Thus, Oc2Producers will get a better evaluation if there is a lot of O in the environment, while OProducers will get a better evaluation if there is a lot of CO2 in the environment.
 
@@ -164,7 +164,7 @@ Let's create the ChromosomeEvaluator. The ChromosomeEvaluator will evaluate the 
         }
 ```
 
-## Running the Search.
+## Running the Search
 
 Finally, lets put everything together and run the search:
 
